@@ -10,13 +10,23 @@
         <p><b>Description:</b> {{ template_data.movie.description }}</p>
         <p><b>Price:</b> ${{ template_data.movie.price }}</p>
         <p class="card-text">
-          <form method="post" action="{% url 'cart.add' id=template_data.movie.id %}">
+          <form method="post" action="{% url 'cart.add' 1 template_data.movie.id %}" id="add-to-cart-form">
+            {% csrf_token %}
             <div class="row">
-              {% csrf_token %}
               <div class="col-auto">
                 <div class="input-group col-auto">
                   <div class="input-group-text">Quantity</div>
                   <input type="number" min="1" max="10" class="form-control quantity-input" name="quantity" value="1">
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="mb-3">
+                  <label for="cart_number">Select Cart:</label>
+                  <select id="cart_number" name="cart_number" class="form-select" onchange="updateCartAction()">
+                    <option value="1">Cart 1</option>
+                    <option value="2">Cart 2</option>
+                    <option value="3">Cart 3</option>
+                  </select>
                 </div>
               </div>
               <div class="col-auto">
@@ -85,4 +95,12 @@
     </div>
   </div>
 </div>
+<script>
+function updateCartAction() {
+    var cartNumber = document.getElementById('cart_number').value;
+    var form = document.getElementById('add-to-cart-form');
+    var movieId = {{ template_data.movie.id }};
+    form.action = '/cart/' + cartNumber + '/' + movieId + '/add/';
+}
+</script>
 {% endblock content %}
