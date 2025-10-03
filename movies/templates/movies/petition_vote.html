@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vote on Petition: {{ petition.movie_name }}</h2>
+<p>{{ petition.description }}</p>
+<form method="post">
+  {% csrf_token %}
+  <button name="vote" value="yes" type="submit">Yes</button>
+  <button name="vote" value="no" type="submit">No</button>
+</form>
+<p>Current votes: Yes - {{ petition.yes_votes }}, No - {{ petition.no_votes }}</p>
+{% endblock %}
